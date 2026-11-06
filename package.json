@@ -1,0 +1,34 @@
+{
+  "name": "@svensons/openclaw-oc-chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenClaw channel adapter for the OC_CHAT opaque relay protocol",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/relay-client.js && node --check src/protocol.js && node --check src/channel.js && node --check index.js"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.10.9"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.10.9",
+      "minGatewayVersion": "2026.10.9"
+    },
+    "channel": {
+      "id": "oc-chat",
+      "label": "OC_CHAT",
+      "blurb": "Private E2E chat through the OC_CHAT relay."
+    }
+  },
+  "devDependencies": {
+    "openclaw": "^2026.10.9"
+  }
+}

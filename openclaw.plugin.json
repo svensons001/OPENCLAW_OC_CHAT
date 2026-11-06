@@ -1,0 +1,33 @@
+{
+  "id": "oc-chat",
+  "channels": ["oc-chat"],
+  "name": "OC_CHAT",
+  "description": "OpenClaw channel adapter for the private OC_CHAT relay.",
+  "categories": ["messaging"],
+  "activation": { "onStartup": true },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "channelConfigs": {
+    "oc-chat": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "relayUrl": { "type": "string", "format": "uri" },
+          "relayToken": { "type": "string" },
+          "accountId": { "type": "string" },
+          "peerId": { "type": "string" }
+        },
+        "required": ["relayUrl", "relayToken", "peerId"]
+      },
+      "uiHints": {
+        "relayToken": { "label": "Relay token", "sensitive": true },
+        "relayUrl": { "label": "Relay URL" },
+        "peerId": { "label": "OpenClaw peer ID" }
+      }
+    }
+  }
+}
