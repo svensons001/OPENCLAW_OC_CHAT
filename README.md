@@ -1,5 +1,7 @@
 # OpenClaw OC_CHAT channel adapter
 
+![OpenClaw OC_CHAT Clawy Logo](assets/oc_chat_logo.png)
+
 This repository contains the OpenClaw-side channel adapter for `OC_CHAT`.
 
 ## Current scope
