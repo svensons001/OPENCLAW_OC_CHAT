@@ -8,10 +8,15 @@ This repository contains the OpenClaw-side channel adapter for `OC_CHAT`.
 - Relay client for opaque envelope upload, polling and acknowledgement
 - Fail-closed outbound channel surface
 - Contract tests for envelope validation and relay request mapping
+- Versioned `OC-CHAT-ENVELOPE/1` contract in `docs/`
 
 The adapter **does not send plaintext**. Outbound delivery remains disabled
 until the versioned OC_CHAT E2E crypto contract is implemented and tested.
 The relay token is a SecretRef/runtime value and must never be committed.
+
+The current envelope contract validates version, endpoint fingerprints,
+timestamps, expiry, bounded opaque payloads and signatures. It deliberately
+does not guess the concrete key-discovery or cryptographic provider format.
 
 ## Separation of responsibilities
 

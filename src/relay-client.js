@@ -1,4 +1,4 @@
-import { assertEncryptedPayload, validateOpaqueEnvelope } from './protocol.js';
+import { ENVELOPE_VERSION, assertEncryptedPayload, validateOpaqueEnvelope } from './protocol.js';
 
 export class RelayClient {
   constructor({ relayUrl, relayToken, fetchImpl = globalThis.fetch }) {
@@ -24,8 +24,9 @@ export class RelayClient {
 
   async sendOpaque({ id, sender, recipient, payload, signature, expiresAt, createdAt = Date.now() }) {
     assertEncryptedPayload(payload);
-    validateOpaqueEnvelope({ id, sender, recipient, payload, signature, expiresAt, createdAt });
-    return this.request('/v1/envelopes', { method: 'POST', body: JSON.stringify({ id, sender, recipient, payload, signature, expiresAt, createdAt }) });
+    const envelope = { version: ENVELOPE_VERSION, id, sender, recipient, payload, signature, expiresAt, createdAt };
+    validateOpaqueEnvelope(envelope);
+    return this.request('/v1/envelopes', { method: 'POST', body: JSON.stringify(envelope) });
   }
 
   async poll(recipient, { after, limit = 50 } = {}) {
