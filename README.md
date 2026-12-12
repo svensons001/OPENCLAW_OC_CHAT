@@ -39,3 +39,7 @@ npm run check
 
 The full runtime load requires an OpenClaw host dependency. No Gateway config,
 plugin installation, pairing, or private key has been changed by this commit.
+
+## License
+
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires separate permission from the copyright holder.

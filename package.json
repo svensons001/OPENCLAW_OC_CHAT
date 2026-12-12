@@ -1,5 +1,6 @@
 {
   "name": "@svensons/openclaw-oc-chat",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "version": "0.1.0",
   "private": true,
   "description": "OpenClaw channel adapter for the OC_CHAT opaque relay protocol",
