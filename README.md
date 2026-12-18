@@ -37,5 +37,7 @@ npm test
 npm run check
 ```
 
+Maintainers can inspect the repository's Actions tab for dispatch workflow run status.
+
 The full runtime load requires an OpenClaw host dependency. No Gateway config,
 plugin installation, pairing, or private key has been changed by this commit.
