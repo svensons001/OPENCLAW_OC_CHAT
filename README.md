@@ -39,3 +39,7 @@ npm run check
 
 The full runtime load requires an OpenClaw host dependency. No Gateway config,
 plugin installation, pairing, or private key has been changed by this commit.
+
+## License
+
+MIT License - Copyright (c) 2026 Sven Hotzkow
